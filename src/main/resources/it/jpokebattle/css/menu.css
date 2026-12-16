@@ -1,0 +1,26 @@
+.root {
+    -fx-background-color: #181818;
+}
+
+.label {
+    -fx-font-size: 20;
+    -fx-font-family: "Lucida Console";
+    -fx-text-fill: #C62828;
+}
+
+.button {
+    -fx-font-size: 17;
+    -fx-font-family: "Lucida Console";
+    -fx-background-color: transparent;
+    -fx-text-fill: #D1D1D1;
+}
+
+.button:hover {
+    -fx-text-fill: white;
+    -fx-underline: true;
+}
+
+#titleLbl {
+    -fx-font-size: 60;
+    -fx-alignment: center;
+}

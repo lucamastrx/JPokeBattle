@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.jpokebattle.controller.BattleController">
+   <children>
+      <ImageView fitHeight="191.0" fitWidth="1000.0" layoutY="512.0" pickOnBounds="true">
+         <image>
+            <Image url="@../images/battle-panel.jpeg" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="513.0" fitWidth="1006.0" layoutX="-6.0" pickOnBounds="true">
+         <image>
+            <Image url="@../images/battle-background.gif" />
+         </image>
+      </ImageView>
+
+      <!-- Player's Pokémon (left) -->
+      <Label fx:id="myPokemonName" layoutX="35.0" layoutY="25.0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-background-color: white; -fx-border-color: #000000; -fx-padding: 5px;" text="-" />
+      <Label fx:id="myPokemonHP" layoutX="35.0" layoutY="70.0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-background-color: white; -fx-border-color: #000000; -fx-padding: 5px;" text="HP: -" />
+      <ProgressBar fx:id="yourPokemonBar" layoutX="160.0" layoutY="78.0" prefWidth="200.0" progress="1.0" style="-fx-background-color: white; -fx-border-color: #000000; -fx-border-radius: 5px; -fx-accent: green;" />
+      <Label fx:id="myPokemonLevel" layoutX="370.0" layoutY="70.0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-background-color: white; -fx-border-color: #000000; -fx-padding: 5px;" text="Lv. -" />
+      <ImageView fx:id="yourImage" fitHeight="182.0" fitWidth="170.0" layoutX="143.0" layoutY="199.0" pickOnBounds="true" preserveRatio="true" />
+
+      <!-- Opponent's Pokémon (right) -->
+      <Label fx:id="botPokemonName" layoutX="640.0" layoutY="25.0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-background-color: white; -fx-border-color: #000000; -fx-padding: 5px;" text="-" />
+      <Label fx:id="botPokemonLevel" layoutX="560.0" layoutY="70.0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-background-color: white; -fx-border-color: #000000; -fx-padding: 5px;" text="Lv. -" />
+      <ProgressBar fx:id="botPokemonBar" layoutX="640.0" layoutY="78.0" prefWidth="200.0" progress="1.0" rotate="180.0" style="-fx-background-color: white; -fx-accent: green; -fx-border-color: #000000; -fx-border-radius: 5px;" />
+      <Label fx:id="botPokemonHP" layoutX="850.0" layoutY="70.0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-background-color: white; -fx-border-color: #000000; -fx-padding: 5px;" text="HP: -" />
+      <ImageView fx:id="botImage" fitHeight="183.0" fitWidth="170.0" layoutX="686.0" layoutY="199.0" pickOnBounds="true" preserveRatio="true" />
+
+      <Label fx:id="streakLabel" layoutX="450.0" layoutY="25.0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-background-color: white; -fx-border-color: #000000; -fx-padding: 5px;" text="Wins: 0" />
+
+      <!-- Battle log and commands -->
+      <TextArea fx:id="battleLog" editable="false" focusTraversable="false" layoutX="40.0" layoutY="522.0" prefHeight="68.0" prefWidth="920.0" style="-fx-font-size: 14px;" wrapText="true" />
+      <Button fx:id="forfeitButton" layoutX="43.0" layoutY="605.0" mnemonicParsing="false" onAction="#forfeit" style="-fx-background-color: red;" text="Forfeit" textFill="WHITE" />
+      <Button fx:id="attackButton" layoutX="273.0" layoutY="599.0" mnemonicParsing="false" onAction="#showMoveSelectionPopup" prefHeight="37.0" prefWidth="194.0" style="-fx-background-color: orange;" text="Attack" />
+      <Button fx:id="changePokemonButton" layoutX="533.0" layoutY="599.0" mnemonicParsing="false" onAction="#showChangePokemonPopup" prefHeight="37.0" prefWidth="194.0" style="-fx-background-color: green;" text="Switch Pokémon" textFill="WHITE" />
+
+      <!-- Dialog panel (move choice, Pokémon switch, ...): filled in by the code -->
+      <VBox fx:id="dialogBox" alignment="CENTER" layoutX="230.0" layoutY="110.0" prefWidth="540.0" spacing="12.0" style="-fx-background-color: #fffde7; -fx-border-color: black; -fx-border-width: 2; -fx-padding: 20; -fx-background-radius: 8; -fx-border-radius: 8;" visible="false" />
+   </children>
+</AnchorPane>
