@@ -14,6 +14,12 @@ the goal is to win as many battles in a row as possible and make it onto the lea
 > Started as the final project of an Object-Oriented Programming course (2024), then reorganized and
 > refactored: a clean split between game logic and UI, reliable saves and automated tests.
 
+## Screenshots
+
+| Menu | Battle |
+|------|--------|
+| ![Menu](docs/menu.png) | ![Battle](docs/battle.png) |
+
 ## Features
 
 - **Turn-based battles**: attack with one of four moves or switch Pokémon. The order depends on the
